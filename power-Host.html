@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerHost</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050d1a;
+  --bg2: #071224;
+  --navy: #0a1628;
+  --blue1: #0d2347;
+  --blue2: #0f3460;
+  --blue3: #1565c0;
+  --glow: #2196f3;
+  --cyan: #00d4ff;
+  --cyan2: #00fff7;
+  --gold: #ffc107;
+  --gold2: #ffab00;
+  --white: #ffffff;
+  --text: #cce4ff;
+  --muted: #5a7fa8;
+  --glass: rgba(13,35,71,0.6);
+  --glass2: rgba(0,212,255,0.07);
+  --border: rgba(0,212,255,0.15);
+  --border2: rgba(0,212,255,0.35);
+  --r: 18px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── BACKGROUND ── */
+.bg-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% -5%, rgba(21,101,192,0.25) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 95% 20%, rgba(0,212,255,0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 5% 85%, rgba(0,212,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(5,13,26,0.95) 0%, transparent 70%);
+}
+.grid-layer {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,13,26,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+}
+.nav-inner {
+  max-width: 900px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 58px; gap: 10px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 900; font-size: 18px; color: var(--white);
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--cyan), var(--glow));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 0 15px rgba(0,212,255,0.4);
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  color: var(--text); font-size: 13px; font-weight: 600;
+  text-decoration: none; padding: 6px 12px; border-radius: 8px;
+  transition: all .2s;
+}
+.nav-links a:hover { background: var(--glass2); color: var(--cyan); }
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 70px 20px 50px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,212,255,0.1);
+  border: 1px solid var(--border2);
+  border-radius: 30px;
+  padding: 6px 18px; font-size: 13px; font-weight: 700;
+  color: var(--cyan); margin-bottom: 22px;
+  animation: fadein .6s ease;
+}
+.hero-badge span { font-size: 16px; }
+.hero h1 {
+  font-size: clamp(28px, 8vw, 52px);
+  font-weight: 900; line-height: 1.15;
+  margin-bottom: 16px;
+  animation: fadein .7s ease;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--cyan), var(--glow) 50%, var(--cyan2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  color: var(--text); font-size: 15px; max-width: 500px;
+  margin: 0 auto 30px; line-height: 1.7;
+  animation: fadein .8s ease;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--cyan), var(--glow));
+  color: var(--bg); font-weight: 900; font-size: 15px;
+  padding: 14px 32px; border-radius: 50px; text-decoration: none;
+  box-shadow: 0 0 30px rgba(0,212,255,0.4), 0 0 60px rgba(0,212,255,0.15);
+  transition: all .25s;
+  animation: fadein .9s ease;
+}
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,212,255,0.6), 0 0 80px rgba(0,212,255,0.2); }
+
+/* stats bar */
+.stats-bar {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+  max-width: 600px; margin: 40px auto 0;
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+  animation: fadein 1s ease;
+}
+.stat-item {
+  flex: 1; min-width: 120px;
+  padding: 18px 14px; text-align: center;
+  border-left: 1px solid var(--border);
+}
+.stat-item:last-child { border-left: none; }
+.stat-num {
+  font-size: 22px; font-weight: 900; color: var(--cyan);
+  line-height: 1;
+}
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* ── SECTION TITLES ── */
+.section {
+  position: relative; z-index: 1;
+  max-width: 900px; margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+.sec-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; color: var(--cyan);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.sec-label::before {
+  content: ''; display: block;
+  width: 20px; height: 2px;
+  background: var(--cyan);
+  border-radius: 2px;
+}
+.sec-title {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 900; margin-bottom: 8px;
+}
+.sec-sub { color: var(--text); font-size: 14px; margin-bottom: 34px; line-height: 1.6; }
+
+/* ── PLANS ── */
+.plans-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.plan-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px;
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  animation: fadeSlide .5s ease both;
+}
+
+.plan-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(33,150,243,0.06) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.plan-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0,212,255,0.3);
+  box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+}
+
+/* Animated delay */
+.plan-card:nth-child(1){animation-delay:.05s} .plan-card:nth-child(2){animation-delay:.1s}
+.plan-card:nth-child(3){animation-delay:.15s} .plan-card:nth-child(4){animation-delay:.2s}
+.plan-card:nth-child(5){animation-delay:.25s} .plan-card:nth-child(6){animation-delay:.3s}
+.plan-card:nth-child(7){animation-delay:.35s} .plan-card:nth-child(8){animation-delay:.4s}
+
+/* Popular */
+.plan-card.popular {
+  background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(21,101,192,0.15));
+  border-color: var(--border2);
+  box-shadow: 0 0 40px rgba(0,212,255,0.12), inset 0 1px 0 rgba(0,212,255,0.2);
+}
+
+.popular-ribbon {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--glow), var(--cyan2));
+}
+.popular-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: linear-gradient(135deg, var(--cyan), var(--glow));
+  color: var(--bg); font-size: 10px; font-weight: 900;
+  padding: 4px 12px; border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,212,255,0.4);
+}
+
+.card-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.plan-card.popular .card-row { margin-top: 22px; }
+
+.plan-left { display: flex; align-items: center; gap: 12px; }
+.plan-num {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--blue2), var(--glow));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 15px;
+  box-shadow: 0 0 12px rgba(33,150,243,0.35);
+}
+.plan-card.popular .plan-num {
+  background: linear-gradient(135deg, var(--cyan), var(--glow));
+  color: var(--bg);
+}
+.plan-en { font-size: 14px; font-weight: 900; color: var(--white); }
+.plan-ar { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.price-box { text-align: left; }
+.price-num {
+  font-size: 26px; font-weight: 900;
+  color: var(--cyan); line-height: 1;
+}
+.plan-card.popular .price-num {
+  background: linear-gradient(135deg, var(--cyan), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.price-unit { font-size: 11px; color: var(--muted); text-align: center; }
+
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 0 14px; }
+
+.specs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 14px;
+}
+.spec {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,212,255,0.08);
+  border-radius: 10px; padding: 9px 11px;
+  display: flex; align-items: center; gap: 8px;
+}
+.spec-ico { font-size: 15px; flex-shrink: 0; }
+.spec-lbl { font-size: 10px; color: var(--muted); }
+.spec-val { font-size: 13px; font-weight: 700; }
+
+.btn-sub {
+  display: block; width: 100%;
+  padding: 12px; border-radius: 11px;
+  border: none; cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px; font-weight: 700;
+  text-decoration: none; text-align: center;
+  transition: all .25s;
+  background: linear-gradient(135deg, var(--blue2), var(--glow));
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(33,150,243,0.25);
+}
+.btn-sub:hover { transform: scale(1.02); box-shadow: 0 6px 24px rgba(33,150,243,0.4); }
+.plan-card.popular .btn-sub {
+  background: linear-gradient(135deg, var(--cyan), var(--glow));
+  color: var(--bg);
+  box-shadow: 0 4px 20px rgba(0,212,255,0.4);
+}
+.plan-card.popular .btn-sub:hover { box-shadow: 0 8px 30px rgba(0,212,255,0.55); }
+
+/* ── SUPPORT SECTION ── */
+.support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media(max-width:500px){ .support-grid{ grid-template-columns: 1fr; } }
+
+.support-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 22px 18px;
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(10px);
+  animation: fadeSlide .5s ease both;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.support-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0,212,255,0.3);
+  box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+}
+.support-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}
+.sup-icon {
+  width: 46px; height: 46px;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(33,150,243,0.1));
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 14px;
+  box-shadow: 0 0 16px rgba(0,212,255,0.15);
+}
+.sup-title { font-size: 15px; font-weight: 900; margin-bottom: 7px; }
+.sup-desc { font-size: 13px; color: var(--text); line-height: 1.65; }
+
+/* featured support card */
+.support-card.feat {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(21,101,192,0.12));
+  border-color: var(--border2);
+  display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap;
+}
+.support-card.feat .sup-icon { flex-shrink: 0; }
+
+/* ── WHY SECTION ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media(max-width:500px){ .why-grid{ grid-template-columns: 1fr; } }
+
+.why-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 18px;
+  animation: fadeSlide .5s ease both;
+  transition: transform .3s, border-color .3s;
+}
+.why-card:hover { transform: translateY(-3px); border-color: rgba(0,212,255,0.3); }
+.why-num {
+  font-size: 36px; font-weight: 900;
+  background: linear-gradient(135deg, var(--cyan), var(--glow));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; line-height: 1; margin-bottom: 8px;
+}
+.why-title { font-size: 15px; font-weight: 900; margin-bottom: 7px; }
+.why-desc { font-size: 13px; color: var(--text); line-height: 1.65; }
+
+/* vs table */
+.vs-wrap {
+  margin-top: 30px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.vs-table { width: 100%; border-collapse: collapse; }
+.vs-table th {
+  padding: 14px 16px; font-size: 13px; font-weight: 900;
+  background: rgba(0,212,255,0.08);
+  border-bottom: 1px solid var(--border);
+  color: var(--cyan);
+}
+.vs-table td {
+  padding: 13px 16px; font-size: 13px;
+  border-bottom: 1px solid rgba(0,212,255,0.06);
+  vertical-align: middle;
+}
+.vs-table tr:last-child td { border-bottom: none; }
+.vs-table td:first-child { color: var(--text); font-weight: 600; }
+.vs-table td.yes { color: #4caf50; font-weight: 900; }
+.vs-table td.no { color: #f44336; font-weight: 900; }
+.vs-table td.mid { color: var(--gold); font-weight: 700; }
+
+/* ── FAQ ── */
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  animation: fadeSlide .5s ease both;
+  transition: border-color .3s;
+}
+.faq-item.open { border-color: rgba(0,212,255,0.35); }
+.faq-q {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 16px 18px;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--white);
+  text-align: right;
+}
+.faq-q:hover { background: rgba(0,212,255,0.04); }
+.faq-arrow {
+  flex-shrink: 0; width: 28px; height: 28px;
+  background: rgba(0,212,255,0.1);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--cyan);
+  transition: transform .3s, background .3s;
+}
+.faq-item.open .faq-arrow { transform: rotate(180deg); background: rgba(0,212,255,0.2); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+  font-size: 13px; color: var(--text); line-height: 1.7;
+  padding: 0 18px;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 0 18px 16px; }
+
+/* ── CTA BOTTOM ── */
+.cta-bottom {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 10px 20px 70px;
+}
+.cta-box {
+  max-width: 600px; margin: 0 auto;
+  background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(21,101,192,0.15));
+  border: 1px solid var(--border2);
+  border-radius: 24px; padding: 40px 30px;
+  position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,212,255,0.12), transparent 70%);
+  pointer-events: none;
+}
+.cta-box h2 { font-size: clamp(20px, 5vw, 28px); font-weight: 900; margin-bottom: 10px; }
+.cta-box p { color: var(--text); font-size: 14px; margin-bottom: 24px; line-height: 1.6; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--cyan), var(--glow));
+  color: var(--bg); font-weight: 900; font-size: 15px;
+  padding: 14px 36px; border-radius: 50px; text-decoration: none;
+  box-shadow: 0 0 30px rgba(0,212,255,0.4);
+  transition: all .25s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,212,255,0.6); }
+
+/* footer */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--muted); font-size: 12px;
+}
+footer strong { color: var(--cyan); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* particles */
+.particle {
+  position: fixed; border-radius: 50%;
+  background: var(--cyan); pointer-events: none; z-index: 0;
+  animation: float-p linear infinite; opacity: 0;
+}
+@keyframes float-p {
+  0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+  8%   { opacity: 0.5; }
+  90%  { opacity: 0.15; }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--blue2); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="grid-layer"></div>
+<div id="particles"></div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      PowerHost
+    </a>
+    <div class="nav-links">
+      <a href="#plans">الخطط</a>
+      <a href="#support">الدعم</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#faq">أسئلة</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-badge"><span>🚀</span> استضافة بوت احترافية</div>
+  <h1>استضافة تفوق<br><em>كل التوقعات</em></h1>
+  <p>سرعة فائقة، دعم على مدار الساعة، وأسعار لا تُنافَس — كل ما يحتاجه بوتك ليعمل بكفاءة مثالية</p>
+  <a href="#plans" class="hero-cta">🔥 اختر خطتك الآن</a>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">99.9%</div>
+      <div class="stat-label">نسبة التشغيل</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">دعم فني</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8</div>
+      <div class="stat-label">خطط متاحة</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">عميل راضٍ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PLANS ═══════════════ -->
+<div class="section" id="plans">
+  <div class="sec-label">الخطط</div>
+  <div class="sec-title">اختر خطتك المثالية</div>
+  <div class="sec-sub">٨ خطط مصممة لتلائم كل احتياج — من المبتدئ حتى المطور المحترف</div>
+
+  <div class="plans-grid">
+
+    <!-- 1 -->
+    <div class="plan-card">
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">1</div>
+          <div><div class="plan-en">NORMAL PLAN</div><div class="plan-ar">الخطة العادية</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">20</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">3,200 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">3,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">1.5 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+    <!-- 2 -->
+    <div class="plan-card">
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">2</div>
+          <div><div class="plan-en">GOOD PLAN</div><div class="plan-ar">الخطة الجيدة</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">40</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">8,500 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">8,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">2 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+    <!-- 3 POPULAR -->
+    <div class="plan-card popular">
+      <div class="popular-ribbon"></div>
+      <div class="popular-badge">⭐ الأكثر شيوعاً</div>
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">3</div>
+          <div><div class="plan-en">VIP PLAN</div><div class="plan-ar">خطة كبار الشخصيات</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">75</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">13,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">12,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">2.5 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+    <!-- 4 -->
+    <div class="plan-card">
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">4</div>
+          <div><div class="plan-en">VIP PRO PLAN</div><div class="plan-ar">خطة VIP برو</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">120</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">18,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">17,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">3 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+    <!-- 5 -->
+    <div class="plan-card">
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">5</div>
+          <div><div class="plan-en">VIP PRO MAX</div><div class="plan-ar">خطة VIP برو ماكس</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">150</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">22,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">21,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">3.5 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+    <!-- 6 -->
+    <div class="plan-card">
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">6</div>
+          <div><div class="plan-en">LEGEND PLAN</div><div class="plan-ar">الخطة الأسطورية</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">220</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">26,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">25,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">4 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+    <!-- 7 -->
+    <div class="plan-card">
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">7</div>
+          <div><div class="plan-en">DEVELOPER PLAN</div><div class="plan-ar">خطة المطورين</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">275</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">29,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">28,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">4.5 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+    <!-- 8 -->
+    <div class="plan-card">
+      <div class="card-row">
+        <div class="plan-left">
+          <div class="plan-num">8</div>
+          <div><div class="plan-en">ADMIN PLAN</div><div class="plan-ar">خطة الإدارة</div></div>
+        </div>
+        <div class="price-box"><div class="price-num">330</div><div class="price-unit">جنيه / شهر</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="specs">
+        <div class="spec"><span class="spec-ico">💾</span><div><div class="spec-lbl">RAM</div><div class="spec-val">33,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">💿</span><div><div class="spec-lbl">Storage</div><div class="spec-val">33,000 MB</div></div></div>
+        <div class="spec"><span class="spec-ico">⚡</span><div><div class="spec-lbl">CPU</div><div class="spec-val">5 vCores</div></div></div>
+        <div class="spec"><span class="spec-ico">🗄️</span><div><div class="spec-lbl">Database</div><div class="spec-val">1</div></div></div>
+      </div>
+      <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="btn-sub">اشترك الآن ←</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ SUPPORT ═══════════════ -->
+<div class="section" id="support">
+  <div class="sec-label">الدعم</div>
+  <div class="sec-title">دعم لا يتوقف، لأنك لا تتوقف</div>
+  <div class="sec-sub">فريق دعم متخصص جاهز لمساعدتك في أي وقت — من لحظة الاشتراك حتى ما بعده</div>
+
+  <div class="support-grid">
+
+    <div class="support-card feat">
+      <div class="sup-icon">🕐</div>
+      <div>
+        <div class="sup-title">دعم فني على مدار الساعة 24/7</div>
+        <div class="sup-desc">فريقنا متواجد طوال الأسبوع دون توقف. سواء في الليل أو خلال الإجازات، نحن هنا لحل مشاكلك وضمان سير خدمتك بلا انقطاع.</div>
+      </div>
+    </div>
+
+    <div class="support-card">
+      <div class="sup-icon">⚡</div>
+      <div class="sup-title">رد سريع خلال دقائق</div>
+      <div class="sup-desc">متوسط وقت الرد أقل من 10 دقائق. لا انتظار، لا تأخير — حلول فورية لكل مشكلة.</div>
+    </div>
+
+    <div class="support-card">
+      <div class="sup-icon">🛠️</div>
+      <div class="sup-title">إعداد وتثبيت مجاني</div>
+      <div class="sup-desc">نساعدك في رفع بوتك وتشغيله من الصفر. لا خبرة تقنية مطلوبة — نحن نتكفل بكل شيء.</div>
+    </div>
+
+    <div class="support-card">
+      <div class="sup-icon">🔄</div>
+      <div class="sup-title">إعادة تشغيل فورية</div>
+      <div class="sup-desc">في حال توقف بوتك لأي سبب، نعيد تشغيله فوراً ونبلغك بالأسباب والحل.</div>
+    </div>
+
+    <div class="support-card">
+      <div class="sup-icon">📊</div>
+      <div class="sup-title">مراقبة مستمرة للأداء</div>
+      <div class="sup-desc">نراقب استخدام الموارد والأداء بشكل مستمر ونُنبّهك قبل أن تحدث أي مشكلة.</div>
+    </div>
+
+    <div class="support-card">
+      <div class="sup-icon">🔒</div>
+      <div class="sup-title">نسخ احتياطية تلقائية</div>
+      <div class="sup-desc">نسخ احتياطية يومية لبياناتك. في حال أي طارئ، نستعيد كل شيء في دقائق.</div>
+    </div>
+
+    <div class="support-card">
+      <div class="sup-icon">📞</div>
+      <div class="sup-title">تواصل مباشر عبر واتساب</div>
+      <div class="sup-desc">تواصل مع فريق الدعم مباشرة عبر واتساب — الطريقة الأسهل والأسرع لحل المشاكل.</div>
+    </div>
+
+    <div class="support-card">
+      <div class="sup-icon">🎓</div>
+      <div class="sup-title">إرشادات وشروحات مخصصة</div>
+      <div class="sup-desc">نقدم شروحات مخصصة حسب مشروعك، مع نصائح لتحسين أداء بوتك واستغلال الموارد بكفاءة.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ WHY ═══════════════ -->
+<div class="section" id="why">
+  <div class="sec-label">لماذا نحن</div>
+  <div class="sec-title">ليش PowerHost ومش غيره؟</div>
+  <div class="sec-sub">أسئلة كثيرة تدور في ذهنك — هنا إجاباتها بوضوح تام</div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">أسعار لا تُنافَس</div>
+      <div class="why-desc">خطط تبدأ من 20 جنيه فقط مع موارد حقيقية — لا خداع في المواصفات، ما تشوفه هو ما تحصل عليه بالضبط.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">موارد مضمونة 100%</div>
+      <div class="why-desc">RAM وCPU مخصصة لك وحدك. لا مشاركة موارد مع عملاء آخرين — بيئة معزولة تضمن ثبات الأداء دائماً.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">سيرفرات عالية السرعة</div>
+      <div class="why-desc">سيرفرات بمواصفات احترافية وبنية تحتية قوية، تضمن لبوتك استجابة فائقة السرعة في أي وقت.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">نسبة تشغيل 99.9%</div>
+      <div class="why-desc">ضمان مكتوب بنسبة تشغيل 99.9% — لا توقف، لا تأخير، بوتك يعمل وعملاؤك سعداء دائماً.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-title">ترقية فورية بدون انقطاع</div>
+      <div class="why-desc">احتجت موارد أكثر؟ الترقية تتم لحظياً دون إيقاف بوتك أو فقدان أي بيانات — سلاسة تامة.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-title">دعم عربي متخصص</div>
+      <div class="why-desc">فريق دعمنا عربي يفهم احتياجاتك بالضبط. لا حاجة لترجمة أو شرح معقد — تكلمنا بلغتك وحل مشكلتك.</div>
+    </div>
+  </div>
+
+  <!-- VS Table -->
+  <div class="vs-wrap" style="margin-top:30px;">
+    <table class="vs-table">
+      <thead>
+        <tr>
+          <th style="text-align:right">الميزة</th>
+          <th>⚡ PowerHost</th>
+          <th>الهوستات الأخرى</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>دعم عربي 24/7</td>
+          <td class="yes">✔ متوفر</td>
+          <td class="no">✘ نادر</td>
+        </tr>
+        <tr>
+          <td>موارد مخصصة 100%</td>
+          <td class="yes">✔ دائماً</td>
+          <td class="mid">⚠ أحياناً</td>
+        </tr>
+        <tr>
+          <td>إعداد وتثبيت مجاني</td>
+          <td class="yes">✔ مجاناً</td>
+          <td class="no">✘ مدفوع</td>
+        </tr>
+        <tr>
+          <td>أسعار تبدأ من 20 جنيه</td>
+          <td class="yes">✔ نعم</td>
+          <td class="no">✘ أغلى بكثير</td>
+        </tr>
+        <tr>
+          <td>ترقية فورية بدون توقف</td>
+          <td class="yes">✔ فوري</td>
+          <td class="mid">⚠ يتطلب إيقاف</td>
+        </tr>
+        <tr>
+          <td>نسخ احتياطية يومية</td>
+          <td class="yes">✔ تلقائي</td>
+          <td class="no">✘ غير مضمون</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<div class="section" id="faq">
+  <div class="sec-label">الأسئلة الشائعة</div>
+  <div class="sec-title">أسئلة قبل ما تشترك؟</div>
+  <div class="sec-sub">إجابات صريحة على أكثر الأسئلة تكراراً</div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        كيف أشغّل بوتي بعد الاشتراك؟
+        <div class="faq-arrow">▼</div>
+      </button>
+      <div class="faq-a">بعد الاشتراك مباشرة، يتواصل معك فريق الدعم عبر الواتساب ويساعدك في رفع ملفات بوتك وتشغيله خطوة بخطوة — حتى لو ما عندك أي خبرة تقنية.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        هل الموارد المذكورة مضمونة فعلاً؟
+        <div class="faq-arrow">▼</div>
+      </button>
+      <div class="faq-a">نعم بالكامل. كل ما هو مذكور في الخطة — RAM وStorage وCPU — مخصص لك وحدك ولا يُشارَك مع عميل آخر. لا مبالغة ولا خداع في المواصفات.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ماذا يحدث لو توقف بوتي؟
+        <div class="faq-arrow">▼</div>
+      </button>
+      <div class="faq-a">فريقنا يراقب السيرفرات بشكل مستمر. في حال أي توقف، نُنبَّه فوراً ونعيد التشغيل في أقل من 5 دقائق — وتبقى تستلم إشعاراً على واتساب بما حدث.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        هل يمكنني الترقية لخطة أعلى لاحقاً؟
+        <div class="faq-arrow">▼</div>
+      </button>
+      <div class="faq-a">بالطبع، وبدون أي انقطاع في الخدمة. فقط تواصل معنا وسنقوم بترقية خطتك فوراً مع الفارق في السعر فقط.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ما أنواع البوتات التي تدعمونها؟
+        <div class="faq-arrow">▼</div>
+      </button>
+      <div class="faq-a">ندعم جميع أنواع البوتات — تليغرام، ديسكورد، واتساب، وأي تطبيق Node.js أو Python أو Java. إذا كان لديك استفسار عن نوع معين، تواصل معنا مسبقاً.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        هل يمكنني الدفع شهرياً فقط؟
+        <div class="faq-arrow">▼</div>
+      </button>
+      <div class="faq-a">نعم، جميع خططنا شهرية وبدون أي التزام مسبق. أنت حر في التجديد أو الإلغاء في أي وقت.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<div class="cta-bottom">
+  <div class="cta-box">
+    <h2>جاهز تبدأ الآن؟ 🚀</h2>
+    <p>انضم لمئات العملاء الراضين واستمتع باستضافة احترافية بأسعار لا تُصدق</p>
+    <a href="https://wa.me/message/3VZML6BUR4TZB1" target="_blank" class="cta-btn">💬 تواصل عبر واتساب</a>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  جميع الخطط شهرية ✦ دعم عربي متخصص ✦ <strong>PowerHost</strong> © 2025
+</footer>
+
+<script>
+// Particles
+const pc = document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  const sz=Math.random()*2.5+1;
+  p.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${Math.random()*18+10}s;animation-delay:${Math.random()*12}s;`;
+  pc.appendChild(p);
+}
+
+// FAQ accordion
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+  </html>
